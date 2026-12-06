@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move Clarity</title><meta name="description" content="Torn between two cities? Get one clear, weighted answer for free.">
+<style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700&display=swap">
+
+<style>
+/* Layout: a two-column comparison card that becomes a stacked single column on phones; a warm, map-adjacent palette (deep teal for the "which way" decision, clay for warmth, warm paper background) instead of the usual AI blue-gradient or cream-serif look. */
+:root{
+  --bg:#FAF8F4; --surface:#FFFFFF; --surface-2:#F1EDE6; --fg:#1C2420; --muted:#5B6660;
+  --accent:#1C6E63; --accent-ink:#0E3B34; --accent-2:#C07A45; --border:#E3DFD5;
+  --good:#2F7D5C; --bad:#B4502E;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161A; --surface:#171E22; --surface-2:#1E2731; --fg:#ECEEEA; --muted:#9AA6A2;
+    --accent:#4FD1B8; --accent-ink:#BFF2E6; --accent-2:#E0A878; --border:#2A3338;
+    --good:#5CC291; --bad:#E08A66;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11161A; --surface:#171E22; --surface-2:#1E2731; --fg:#ECEEEA; --muted:#9AA6A2;
+  --accent:#4FD1B8; --accent-ink:#BFF2E6; --accent-2:#E0A878; --border:#2A3338;
+  --good:#5CC291; --bad:#E08A66;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+html,body{height:auto;}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0;
+}
+h1,h2,h3{font-family:'Space Grotesk',-apple-system,sans-serif; text-wrap:balance; margin:0;}
+p{margin:0;}
+a{color:var(--accent-ink);}
+.wrap{max-width:860px; margin:0 auto; padding-block:2.5rem 4rem;}
+.eyebrow{font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px)); padding-top:calc(env(safe-area-inset-top,0px) + 2.25rem); padding-bottom:1.75rem;}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.6rem); line-height:1.08; margin-top:.5rem;}
+.hero p.lede{font-size:1.05rem; color:var(--muted); max-width:52ch; margin-top:.85rem; line-height:1.55;}
+section{margin-top:2.25rem;}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.4rem; }
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+@media (max-width:620px){ .grid2{grid-template-columns:1fr;} }
+label{display:block; font-size:.82rem; font-weight:600; margin-bottom:.35rem;}
+select, input[type="text"], input[type="number"], input[type="email"]{
+  width:100%; font:inherit; font-size:.95rem; padding:.55rem .65rem; border-radius:8px;
+  border:1px solid var(--border); background:var(--surface-2); color:var(--fg);
+}
+.city-col{display:flex; flex-direction:column; gap:.6rem;}
+.city-col h3{font-size:1.1rem;}
+.metric-row{display:flex; justify-content:space-between; align-items:baseline; font-size:.88rem; padding:.3rem 0; border-top:1px solid var(--border); gap:.5rem;}
+.metric-row:first-of-type{border-top:none;}
+.metric-val{font-variant-numeric:tabular-nums; font-weight:700;}
+.metric-note{color:var(--muted); font-size:.74rem;}
+.weights{display:flex; flex-direction:column; gap:1.1rem;}
+.weight-row label{display:flex; justify-content:space-between; font-weight:600;}
+.weight-row .lvl{color:var(--accent); font-variant-numeric:tabular-nums;}
+input[type="range"]{width:100%; accent-color:var(--accent);}
+.scale-labels{display:flex; justify-content:space-between; font-size:.68rem; color:var(--muted); margin-top:.15rem;}
+.rate-grid{display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin-top:.4rem;}
+@media (max-width:620px){ .rate-grid{grid-template-columns:1fr;} }
+.rate-item label{font-weight:500; font-size:.8rem; color:var(--muted); margin-bottom:.25rem;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  background:var(--accent); color:var(--bg); border:none; border-radius:10px;
+  font-weight:700; font-size:.95rem; padding:.8rem 1.3rem; cursor:pointer; width:100%;
+}
+.btn:hover{filter:brightness(1.05);}
+.btn.secondary{background:transparent; border:1px solid var(--accent); color:var(--accent-ink);}
+.hint{font-size:.78rem; color:var(--muted); margin-top:.5rem; line-height:1.45;}
+.hint a{color:inherit; text-decoration:underline;}
+#results{display:none;}
+#results.show{display:block;}
+.verdict{display:flex; flex-direction:column; gap:.3rem; margin-bottom:1.2rem;}
+.verdict .pick{font-family:'Space Grotesk',sans-serif; font-size:1.5rem;}
+.verdict .pick .city-name{color:var(--accent-ink);}
+.score-bars{display:flex; flex-direction:column; gap:.3rem; margin:1rem 0 1.4rem;}
+.score-bar-row{display:grid; grid-template-columns:90px 1fr 48px; align-items:center; gap:.6rem; font-size:.84rem;}
+.score-track{height:10px; border-radius:6px; background:var(--surface-2); overflow:hidden; position:relative;}
+.score-fill{height:100%; border-radius:6px; background:var(--accent);}
+.breakdown{display:flex; flex-direction:column; gap:.7rem; margin-top:1rem;}
+.bd-row{display:grid; grid-template-columns:1fr 1fr; gap:.5rem; align-items:center; font-size:.78rem;}
+.bd-label{grid-column:1/-1; font-weight:600; font-size:.78rem; color:var(--muted); margin-top:.3rem;}
+.bd-track{height:8px; border-radius:5px; background:var(--surface-2); position:relative; overflow:hidden;}
+.bd-fill{height:100%; border-radius:5px;}
+.bd-fill.a{background:var(--accent);}
+.bd-fill.b{background:var(--accent-2);}
+.legend{display:flex; gap:1.1rem; font-size:.76rem; color:var(--muted); margin-top:.3rem;}
+.legend span{display:inline-flex; align-items:center; gap:.35rem;}
+.dot{width:9px; height:9px; border-radius:50%;}
+.dot.a{background:var(--accent);} .dot.b{background:var(--accent-2);}
+.rationale{margin-top:1.2rem; padding:1rem; background:var(--surface-2); border-radius:10px; font-size:.92rem; line-height:1.6;}
+.sources{font-size:.76rem; color:var(--muted); margin-top:1.4rem; line-height:1.6;}
+.sources a{color:inherit;}
+.lead-card{margin-top:1.6rem;}
+.lead-row{display:flex; gap:.6rem; flex-wrap:wrap;}
+.lead-row input{flex:1; min-width:200px;}
+.lead-row button{flex:0 0 auto; width:auto; padding-inline:1.1rem;}
+.lead-status{font-size:.84rem; margin-top:.6rem;}
+.lead-status.ok{color:var(--good);}
+.lead-status.err{color:var(--bad);}
+footer{margin-top:3rem; font-size:.74rem; color:var(--muted); line-height:1.6;}
+.skip-note{font-size:.76rem; color:var(--muted); margin-top:.3rem;}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Move Clarity</div>
+    <h1>Which city actually fits your move?</h1>
+    <p class="lede">Pick the two cities you're weighing, tell us what matters to you, and get one clear answer instead of another spreadsheet of stats to interpret yourself.</p>
+  </div>
+
+  <section class="card">
+    <h3 style="margin-bottom:1rem;">Your two cities</h3>
+    <div class="grid2">
+      <div class="city-col">
+        <label for="citySelA">City A</label>
+        <select id="citySelA"></select>
+        <div id="customWrapA" style="display:none;">
+          <label for="customNameA" style="margin-top:.6rem;">City name</label>
+          <input type="text" id="customNameA" placeholder="e.g. Boise, ID">
+        </div>
+        <div class="metric-card" id="metricsA" style="margin-top:.5rem;"></div>
+      </div>
+      <div class="city-col">
+        <label for="citySelB">City B</label>
+        <select id="citySelB"></select>
+        <div id="customWrapB" style="display:none;">
+          <label for="customNameB" style="margin-top:.6rem;">City name</label>
+          <input type="text" id="customNameB" placeholder="e.g. Boise, ID">
+        </div>
+        <div class="metric-card" id="metricsB" style="margin-top:.5rem;"></div>
+      </div>
+    </div>
+    <p class="hint">Picked a city we don't have data for yet? Type its name and, if you've already found a cost-of-living index or unemployment rate, enter it — otherwise we'll score that factor as a tie for that city.</p>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-bottom:1rem;">What matters to you</h3>
+    <p class="hint" style="margin-top:0; margin-bottom:1rem;">Slide each to how much it should count in your decision.</p>
+    <div class="weights" id="weightRows"></div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-bottom:.3rem;">Rate each city yourself</h3>
+    <p class="hint" style="margin-top:0;">Cost of living and job market come from public data above. These three are judgment calls — rate what you've seen, read or felt about each place (1 = poor, 5 = great). Not sure yet? <a href="https://hazards.fema.gov/nri/map" target="_blank" rel="noopener">Check disaster risk by county</a> or <a href="https://www.niche.com" target="_blank" rel="noopener">schools and neighborhoods on Niche</a>.</p>
+    <div id="rateBlocks" style="margin-top:1rem;"></div>
+  </section>
+
+  <button class="btn" id="computeBtn" style="margin-top:1.6rem;">Get my recommendation</button>
+
+  <section id="results">
+    <div class="card">
+      <div class="verdict">
+        <div class="eyebrow">Your result</div>
+        <div class="pick" id="pickLine"></div>
+      </div>
+      <div class="score-bars" id="scoreBars"></div>
+      <div class="rationale" id="rationaleText"></div>
+      <div class="legend">
+        <span><span class="dot a"></span><span id="legendA"></span></span>
+        <span><span class="dot b"></span><span id="legendB"></span></span>
+      </div>
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+
+    <div class="card lead-card">
+      <h3>Want the full report?</h3>
+      <p class="hint" style="margin-top:.4rem; margin-bottom:.8rem;">The free tool above gives you a quick read. The full written report adds a third city, neighborhood-level detail, and a page-long explanation of exactly why — built around your own priorities. It's a one-time report, not a subscription (planned price: $19).</p>
+      <p class="hint" style="margin-bottom:.8rem;"><strong>Fastest way to get one:</strong> reply wherever you found this link with your two (or three) cities and what matters most to you — we'll build your report by hand and send it back. First batch is free while we're setting up payment.</p>
+      <div class="lead-row">
+        <input type="email" id="leadEmail" placeholder="your email">
+        <button class="btn" id="leadBtn" style="width:auto;">Request full report</button>
+      </div>
+      <div class="lead-status" id="leadStatus"></div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Data sources:</strong> Cost of Living Index — <a href="https://www.numbeo.com/cost-of-living/rankings.jsp?title=2025" target="_blank" rel="noopener">Numbeo, Cost of Living Index by City, 2025 (NYC = 100)</a>. Unemployment rate — <a href="https://www.bls.gov/web/metro/laulrgma.htm" target="_blank" rel="noopener">U.S. Bureau of Labor Statistics, Metropolitan Area Employment and Unemployment</a>, October 2026, preliminary, not seasonally adjusted. Climate/disaster risk, commute and community ratings in this free tool are self-reported by you, not pulled from a dataset — the full report adds sourced figures for those too.
+    <br><br>Move Clarity is an early, free tool. It's built by one person with AI help. Tell us what's missing: hushwren@gmail.com.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var CITIES = {
+    austin:   {name:"Austin, TX",    cost:61.7, unemp:3.7},
+    denver:   {name:"Denver, CO",    cost:71.6, unemp:4.8},
+    raleigh:  {name:"Raleigh, NC",   cost:68.8, unemp:2.9},
+    nashville:{name:"Nashville, TN", cost:66.4, unemp:3.0},
+    columbus: {name:"Columbus, OH",  cost:66.8, unemp:3.0},
+    charlotte:{name:"Charlotte, NC", cost:70.0, unemp:3.4},
+    tampa:    {name:"Tampa, FL",     cost:71.1, unemp:4.3}
+  };
+
+  var FACTORS = [
+    {key:"jobs",    label:"Career & job market",      kind:"objective-lower", metric:"unemp"},
+    {key:"cost",    label:"Cost of living",            kind:"objective-lower", metric:"cost"},
+    {key:"climate", label:"Climate & disaster risk",    kind:"subjective-lower"},
+    {key:"commute", label:"Commute & day-to-day life",  kind:"subjective-higher"},
+    {key:"community",label:"Community & schools fit",   kind:"subjective-higher"}
+  ];
+
+  function el(tag, attrs, html){
+    var e = document.createElement(tag);
+    if(attrs) for(var k in attrs) e.setAttribute(k, attrs[k]);
+    if(html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function populateSelect(sel, selectedKey){
+    sel.innerHTML = "";
+    Object.keys(CITIES).forEach(function(k){
+      var o = el("option", {value:k}); o.textContent = CITIES[k].name; sel.appendChild(o);
+    });
+    sel.appendChild(el("option", {value:"custom"}, "Another city&hellip;"));
+    sel.value = selectedKey;
+  }
+
+  var selA = document.getElementById("citySelA");
+  var selB = document.getElementById("citySelB");
+  populateSelect(selA, "austin");
+  populateSelect(selB, "denver");
+
+  function renderMetrics(which){
+    var sel = which === "A" ? selA : selB;
+    var wrap = document.getElementById("customWrap" + which);
+    var box = document.getElementById("metrics" + which);
+    var isCustom = sel.value === "custom";
+    wrap.style.display = isCustom ? "block" : "none";
+    box.innerHTML = "";
+    if(!isCustom){
+      var c = CITIES[sel.value];
+      box.appendChild(el("div", {class:"metric-row"}, '<span>Cost of living index</span><span class="metric-val">'+c.cost.toFixed(1)+'</span>'));
+      box.appendChild(el("div", {class:"metric-row"}, '<span>Unemployment rate</span><span class="metric-val">'+c.unemp.toFixed(1)+'%</span>'));
+      box.appendChild(el("div", {class:"metric-note"}, "NYC = 100 for cost index &middot; Oct 2026 BLS data"));
+    } else {
+      box.appendChild(el("label", {style:"margin-top:.6rem;"}, "Cost of living index (optional)"));
+      box.appendChild(el("input", {type:"number", step:"0.1", id:"customCost"+which, placeholder:"find on numbeo.com"}));
+      box.appendChild(el("label", {style:"margin-top:.6rem;"}, "Unemployment rate % (optional)"));
+      box.appendChild(el("input", {type:"number", step:"0.1", id:"customUnemp"+which, placeholder:"find on bls.gov"}));
+    }
+  }
+  selA.addEventListener("change", function(){ renderMetrics("A"); });
+  selB.addEventListener("change", function(){ renderMetrics("B"); });
+  renderMetrics("A"); renderMetrics("B");
+
+  // Weight sliders
+  var weightWrap = document.getElementById("weightRows");
+  FACTORS.forEach(function(f){
+    var row = el("div", {class:"weight-row"});
+    row.appendChild(el("label", {}, '<span>'+f.label+'</span><span class="lvl" id="lvl-'+f.key+'">3</span>'));
+    var range = el("input", {type:"range", min:"1", max:"5", value:"3", id:"w-"+f.key});
+    range.addEventListener("input", function(){ document.getElementById("lvl-"+f.key).textContent = range.value; });
+    row.appendChild(range);
+    var sc = el("div", {class:"scale-labels"}, "<span>Doesn't matter</span><span>Decides it</span>");
+    row.appendChild(sc);
+    weightWrap.appendChild(row);
+  });
+
+  // Subjective rating blocks
+  var rateWrap = document.getElementById("rateBlocks");
+  var subjective = FACTORS.filter(function(f){ return f.kind.indexOf("subjective") === 0; });
+  function buildRateGrid(){
+    rateWrap.innerHTML = "";
+    subjective.forEach(function(f){
+      rateWrap.appendChild(el("div", {class:"bd-label", style:"margin-top:.8rem;"}, f.label));
+      var grid = el("div", {class:"rate-grid"});
+      ["A","B"].forEach(function(which){
+        var item = el("div", {class:"rate-item"});
+        item.appendChild(el("label", {}, labelFor(which)));
+        var sel = el("select", {id:"rate-"+f.key+"-"+which});
+        for(var i=1;i<=5;i++){ var o = el("option", {value:i}); o.textContent = i + (i===1?" (poor)":i===5?" (great)":""); sel.appendChild(o); }
+        sel.value = "3";
+        item.appendChild(sel);
+        grid.appendChild(item);
+      });
+      rateWrap.appendChild(grid);
+    });
+  }
+  function labelFor(which){
+    var sel = which === "A" ? selA : selB;
+    return cityLabel(which);
+  }
+  function cityLabel(which){
+    var sel = which === "A" ? selA : selB;
+    if(sel.value === "custom"){
+      var n = document.getElementById("customName"+which).value.trim();
+      return n || ("City " + which);
+    }
+    return CITIES[sel.value].name;
+  }
+  buildRateGrid();
+  selA.addEventListener("change", buildRateGrid);
+  selB.addEventListener("change", buildRateGrid);
+
+  function cityMetrics(which){
+    var sel = which === "A" ? selA : selB;
+    if(sel.value !== "custom") return {cost: CITIES[sel.value].cost, unemp: CITIES[sel.value].unemp, hasData:true};
+    var cost = parseFloat(document.getElementById("customCost"+which).value);
+    var unemp = parseFloat(document.getElementById("customUnemp"+which).value);
+    return {
+      cost: isNaN(cost) ? null : cost,
+      unemp: isNaN(unemp) ? null : unemp,
+      hasData:false
+    };
+  }
+
+  function lowerIsBetterScore(valA, valB){
+    if(valA == null || valB == null) return [50,50];
+    if(valA === 0 && valB === 0) return [50,50];
+    var sA = (valB/(valA+valB))*100;
+    return [sA, 100-sA];
+  }
+  function higherIsBetterScore(valA, valB){
+    if(valA == null || valB == null) return [50,50];
+    if(valA === 0 && valB === 0) return [50,50];
+    var sA = (valA/(valA+valB))*100;
+    return [sA, 100-sA];
+  }
+
+  function runCompute(scroll){
+    var nameA = cityLabel("A"), nameB = cityLabel("B");
+    var mA = cityMetrics("A"), mB = cityMetrics("B");
+
+    var weights = {}; var totalW = 0;
+    FACTORS.forEach(function(f){ var v = parseInt(document.getElementById("w-"+f.key).value,10); weights[f.key]=v; totalW += v; });
+
+    var factorScores = {}; // key -> [scoreA, scoreB]
+    FACTORS.forEach(function(f){
+      if(f.key === "jobs") factorScores[f.key] = lowerIsBetterScore(mA.unemp, mB.unemp);
+      else if(f.key === "cost") factorScores[f.key] = lowerIsBetterScore(mA.cost, mB.cost);
+      else if(f.kind === "subjective-lower"){
+        var ra = parseInt(document.getElementById("rate-"+f.key+"-A").value,10);
+        var rb = parseInt(document.getElementById("rate-"+f.key+"-B").value,10);
+        factorScores[f.key] = lowerIsBetterScore(ra, rb);
+      } else {
+        var ra2 = parseInt(document.getElementById("rate-"+f.key+"-A").value,10);
+        var rb2 = parseInt(document.getElementById("rate-"+f.key+"-B").value,10);
+        factorScores[f.key] = higherIsBetterScore(ra2, rb2);
+      }
+    });
+
+    var totalA = 0, totalB = 0;
+    FACTORS.forEach(function(f){
+      var w = weights[f.key] / totalW;
+      totalA += factorScores[f.key][0] * w;
+      totalB += factorScores[f.key][1] * w;
+    });
+
+    var winner = totalA >= totalB ? nameA : nameB;
+    var winnerScore = Math.max(totalA, totalB);
+    var loserScore = Math.min(totalA, totalB);
+    var margin = winnerScore - loserScore;
+
+    document.getElementById("pickLine").innerHTML = margin < 4
+      ? 'It\'s close &mdash; lean toward <span class="city-name">'+winner+'</span>'
+      : 'Go with <span class="city-name">'+winner+'</span>';
+
+    // Score bars
+    var sb = document.getElementById("scoreBars");
+    sb.innerHTML = "";
+    [[nameA,totalA],[nameB,totalB]].forEach(function(pair){
+      var row = el("div", {class:"score-bar-row"});
+      row.appendChild(el("div", {}, pair[0]));
+      var track = el("div", {class:"score-track"});
+      var fill = el("div", {class:"score-fill", style:"width:"+pair[1].toFixed(0)+"%"});
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el("div", {style:"text-align:right; font-weight:700;"}, pair[1].toFixed(0)));
+      sb.appendChild(row);
+    });
+
+    // Rationale
+    var sortedFactors = FACTORS.slice().sort(function(x,y){
+      var dx = Math.abs(factorScores[x.key][0]-50) * (weights[x.key]/totalW);
+      var dy = Math.abs(factorScores[y.key][0]-50) * (weights[y.key]/totalW);
+      return dy - dx;
+    });
+    var winnerIsA = totalA >= totalB;
+    var topDrivers = sortedFactors.filter(function(f){
+      var favorsA = factorScores[f.key][0] > 50;
+      return favorsA === winnerIsA;
+    }).slice(0,2).map(function(f){ return f.label.toLowerCase(); });
+    var counterDrivers = sortedFactors.filter(function(f){
+      var favorsA = factorScores[f.key][0] > 50;
+      return favorsA !== winnerIsA;
+    }).slice(0,1).map(function(f){ return f.label.toLowerCase(); });
+
+    var rationale = "Based on what you told us, <strong>"+winner+"</strong> comes out ahead";
+    if(topDrivers.length) rationale += ", mainly on "+topDrivers.join(" and ");
+    rationale += ".";
+    if(margin < 4){
+      rationale += " The two cities are close enough that this could shift with small changes to your priorities above &mdash; try sliding the weights to see how sensitive the result is.";
+    } else if(counterDrivers.length){
+      rationale += " The other city still pulls ahead on "+counterDrivers.join(" and ")+", so if that matters more than you weighted it, it's worth revisiting.";
+    }
+    if(!mA.hasData || !mB.hasData){
+      rationale += " One of your cities has no public cost-of-living or job-market data entered yet, so that factor was scored as a tie &mdash; the result leans more on your own ratings.";
+    }
+    document.getElementById("rationaleText").innerHTML = rationale;
+
+    document.getElementById("legendA").textContent = nameA;
+    document.getElementById("legendB").textContent = nameB;
+
+    var bd = document.getElementById("breakdown");
+    bd.innerHTML = "";
+    FACTORS.forEach(function(f){
+      bd.appendChild(el("div", {class:"bd-label"}, f.label));
+      var row = el("div", {class:"bd-row"});
+      var trackA = el("div", {class:"bd-track"}); trackA.appendChild(el("div", {class:"bd-fill a", style:"width:"+factorScores[f.key][0].toFixed(0)+"%"}));
+      var trackB = el("div", {class:"bd-track"}); trackB.appendChild(el("div", {class:"bd-fill b", style:"width:"+factorScores[f.key][1].toFixed(0)+"%"}));
+      row.appendChild(trackA); row.appendChild(trackB);
+      bd.appendChild(row);
+    });
+
+    document.getElementById("results").classList.add("show");
+    if(scroll) document.getElementById("results").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  document.getElementById("computeBtn").addEventListener("click", function(){ runCompute(true); });
+  runCompute(false);
+
+  // Lead capture via db capability, with graceful fallback
+  var dbPromise = Promise.resolve(null);
+  document.getElementById("leadBtn").addEventListener("click", function(){
+    var email = document.getElementById("leadEmail").value.trim();
+    var status = document.getElementById("leadStatus");
+    if(!email || email.indexOf("@") === -1){
+      status.textContent = "Enter a valid email.";
+      status.className = "lead-status err";
+      return;
+    }
+    status.textContent = "Saving...";
+    status.className = "lead-status";
+    dbPromise.then(function(db){
+      if(!db){
+        var body = "Cities: " + cityLabel("A") + " vs " + cityLabel("B") + "\nWhat matters most: \nMy email: " + email;
+        status.innerHTML = 'Almost done: <a href="mailto:hushwren@gmail.com?subject=' + encodeURIComponent("Move Clarity full report") + '&body=' + encodeURIComponent(body) + '">send this email</a> (or write to hushwren@gmail.com) and we\'ll reply with your report within 2 days.';
+        status.className = "lead-status ok";
+        return;
+      }
+      var docId = "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2,8);
+      var payload = {
+        email: email,
+        cityA: cityLabel("A"),
+        cityB: cityLabel("B"),
+        weights: (function(){ var w={}; FACTORS.forEach(function(f){ w[f.key]=document.getElementById("w-"+f.key).value; }); return w; })(),
+        submittedAt: new Date().toISOString()
+      };
+      db.collection("leads").doc(docId).set(payload).then(function(){
+        status.textContent = "Got it — we'll email your full report within 2 days.";
+        status.className = "lead-status ok";
+        document.getElementById("leadEmail").value = "";
+      }).catch(function(){
+        status.textContent = "That didn't save. Please try again in a moment.";
+        status.className = "lead-status err";
+      });
+    });
+  });
+})();
+</script>
+<style>
+:root{--bg:#f4f8fc;--surface:#ffffff;--surface-2:#e8f0f9;--fg:#0f1d2e;--muted:#4d6077;--accent:#0b6bcb;--accent-ink:#083b70;--accent-2:#e4572e;--border:#d6e1ee;--good:#12805c;--bad:#c2410c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1420;--surface:#122033;--surface-2:#182a41;--fg:#e9f0f8;--muted:#9bb0c7;--accent:#5aa9ff;--accent-ink:#cfe5ff;--accent-2:#ff8a5c;--border:#24384f;--good:#4fd1a1;--bad:#ff9466;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1420;--surface:#122033;--surface-2:#182a41;--fg:#e9f0f8;--muted:#9bb0c7;--accent:#5aa9ff;--accent-ink:#cfe5ff;--accent-2:#ff8a5c;--border:#24384f;--good:#4fd1a1;--bad:#ff9466;color-scheme:dark}
+body{font-family:'DM Sans',system-ui,sans-serif}h1,h2,h3{font-family:'Outfit',system-ui,sans-serif;letter-spacing:-.01em}
+</style>
+
+</html>

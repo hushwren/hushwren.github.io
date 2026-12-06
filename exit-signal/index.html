@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Exit Signal</title><meta name="description" content="A research brief that flags founder-owned small businesses likely to change hands before they are listed.">
+<style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+
+<style>
+/* layout: single-column editorial scroll — hero, stat band, radar sample table, tiers, waitlist, footer */
+:root{
+  --bg:#f6f3ec; --surface:#ffffff; --fg:#1c1b17; --muted:#6b6558;
+  --accent:#b5531f; --accent-fg:#fff8ef; --border:#e2ddd0; --good:#3f6b4a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15140f; --surface:#1c1a15; --fg:#f1ece0; --muted:#a39a86;
+    --accent:#e8814a; --accent-fg:#1a1208; --border:#2c2a22; --good:#7fb88e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15140f; --surface:#1c1a15; --fg:#f1ece0; --muted:#a39a86;
+  --accent:#e8814a; --accent-fg:#1a1208; --border:#2c2a22; --good:#7fb88e;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:'Inter',system-ui,sans-serif;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+}
+h1,h2,h3,.display{font-family:'Space Grotesk',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+.wrap{max-width:760px; margin:0 auto}
+section{padding-block:3rem}
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px)); padding-top:calc(env(safe-area-inset-top,0px) + 3rem); background:linear-gradient(180deg,var(--surface),var(--bg)); border-bottom:1px solid var(--border)}
+.eyebrow{display:inline-flex; align-items:center; gap:.5rem; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600}
+.ping{width:8px;height:8px;border-radius:50%;background:var(--accent); position:relative}
+.ping::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:pulse 2.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.ping::after{animation:none;opacity:.4}}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.2);opacity:0}}
+h1.display{font-size:clamp(2.1rem,5vw,3.2rem); line-height:1.08; margin:.9rem 0 1rem; text-wrap:balance; max-width:14ch}
+.sub{font-size:1.05rem; color:var(--muted); max-width:46ch; line-height:1.55}
+.stat-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:2rem; border-radius:10px; overflow:hidden}
+.stat{background:var(--surface); padding:1.1rem 1rem; min-width:0}
+.stat .num{font-family:'Space Grotesk',sans-serif; font-size:1.6rem; font-weight:600}
+.stat .lbl{color:var(--muted); font-size:.78rem; margin-top:.25rem; line-height:1.3}
+h2.display{font-size:1.5rem; margin-bottom:.4rem}
+.kicker{color:var(--muted); font-size:.95rem; max-width:56ch; line-height:1.55; margin-bottom:1.5rem}
+.verticals{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem}
+.vchip{border:1px solid var(--border); background:var(--surface); border-radius:8px; padding:.7rem .8rem; font-size:.88rem}
+.vchip .ex{display:block; color:var(--muted); font-size:.74rem; margin-top:.15rem}
+.excluded{margin-top:1rem; font-size:.85rem; color:var(--muted); border-left:2px solid var(--border); padding-left:.8rem}
+table.radar{width:100%; border-collapse:collapse; font-size:.86rem}
+table.radar th{text-align:left; color:var(--muted); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; padding:.5rem .6rem; border-bottom:1px solid var(--border)}
+table.radar td{padding:.65rem .6rem; border-bottom:1px solid var(--border); vertical-align:top}
+.scroller{overflow-x:auto; border:1px solid var(--border); border-radius:10px}
+.sig{display:inline-block; width:.5rem; height:.5rem; border-radius:50%; margin-right:.4rem}
+.sig.high{background:var(--accent)} .sig.med{background:var(--muted)}
+.method{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-top:1.5rem}
+.m-item{border:1px solid var(--border); border-radius:10px; padding:1rem; background:var(--surface)}
+.m-item .n{font-family:'Space Grotesk',sans-serif; color:var(--accent); font-size:.8rem; font-weight:600}
+.tiers{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; margin-top:1.5rem}
+.tier{border:1px solid var(--border); border-radius:12px; padding:1.3rem; background:var(--surface); display:flex; flex-direction:column; gap:.6rem; min-width:0}
+.tier.pro{border-color:var(--accent)}
+.tier .price{font-family:'Space Grotesk',sans-serif; font-size:1.6rem}
+.tier .price span{font-size:.8rem; color:var(--muted); font-weight:400}
+.tier ul{margin:0; padding-left:1.1rem; font-size:.86rem; color:var(--muted); line-height:1.6}
+.tag{display:inline-block; font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; color:var(--accent); font-weight:700}
+form.waitlist{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.2rem}
+form.waitlist input,form.waitlist select{flex:1 1 180px; min-width:0; padding:.7rem .8rem; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--fg); font-size:.9rem}
+form.waitlist button{flex:0 0 auto; padding:.7rem 1.2rem; border-radius:8px; border:none; background:var(--accent); color:var(--accent-fg); font-weight:600; cursor:pointer; font-size:.9rem}
+form.waitlist button:disabled{opacity:.6; cursor:default}
+.note{font-size:.78rem; color:var(--muted); margin-top:.6rem}
+.ok{color:var(--good); font-size:.9rem; margin-top:.8rem}
+footer{border-top:1px solid var(--border); padding-block:2rem; color:var(--muted); font-size:.78rem; line-height:1.6}
+footer a{color:var(--muted); text-decoration:underline}
+::selection{background:var(--accent); color:var(--accent-fg)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="ping"></span>Issue 0 — preview build</span>
+    <h1 class="display">Small businesses change hands quietly. We track the signal before the listing does.</h1>
+    <p class="sub">A weekly radar on founder-owned, essential-service businesses likely to sell in the next 6–18 months — built for first-time buyers and self-funded searchers who are tired of bidding wars on businesses that are already for sale everywhere.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num mono">~6.1M</div><div class="lbl">U.S. small-business owners reaching retirement age by 2035</div></div>
+      <div class="stat"><div class="num mono">$10T+</div><div class="lbl">in business value expected to change hands this decade</div></div>
+      <div class="stat"><div class="num mono">0</div><div class="lbl">HVAC or plumbing listings — deliberately. See below.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2 class="display">Why this exists</h2>
+  <p class="kicker">McKinsey and the Exit Planning Institute both describe the same gap: a huge share of U.S. small-business owners are approaching retirement with no buyer lined up. Most of that supply never hits BizBuySell as a clean, priced listing — it surfaces first as a scattered signal: a business-license renewal that lapses, a local news mention of "after 30 years," an owner quietly asking around. Spotting that stage early is a research problem, not a luck problem — which is exactly what this is built to do every week, on repeat, for one buyer segment at a time.</p>
+</section>
+
+<section>
+  <h2 class="display">Who it's for</h2>
+  <p class="kicker">First-time acquirers and self-funded searchers targeting a single boring, cash-flowing, essential-service business — not a search fund hunting a $5M+ platform, not a PE roll-up. If you've read the Stanford search-fund studies and you're looking for your first deal in the $150k–$1.5M range, this is aimed at you.</p>
+</section>
+
+<section>
+  <h2 class="display">Where we're looking</h2>
+  <p class="kicker">Six verticals, chosen for aging ownership, thin competition from institutional roll-ups, and low operational complexity for a first-time owner:</p>
+  <div class="verticals">
+    <div class="vchip">Landscaping &amp; lawn care<span class="ex">route-based, sticky contracts</span></div>
+    <div class="vchip">Pest control<span class="ex">recurring revenue, licensing moat</span></div>
+    <div class="vchip">Commercial cleaning<span class="ex">contract-based, low capex</span></div>
+    <div class="vchip">Coin laundromats<span class="ex">cash-flowing, semi-absentee</span></div>
+    <div class="vchip">Self-storage (small)<span class="ex">low labor, real-asset backed</span></div>
+    <div class="vchip">Independent auto repair<span class="ex">loyal local base</span></div>
+  </div>
+  <p class="excluded">Not covered here: HVAC and plumbing. Those trades are already the most heavily roll-up'd and cold-outreached niches in the acquisition-entrepreneurship world — any edge there is about outbidding, not finding. We're pointed at where the signal is still thin.</p>
+</section>
+
+<section>
+  <h2 class="display">What a weekly issue looks like</h2>
+  <p class="kicker">Sample format below — this is the structure, not a live feed. Issue 1 ships once the first signup cohort is in.</p>
+  <div class="scroller">
+    <table class="radar">
+      <tr><th>Vertical</th><th>Signal</th><th>Confidence</th><th>Why it's early</th></tr>
+      <tr><td>Landscaping</td><td>Owner, 50+ yrs in business, local paper profile mentions "slowing down"</td><td><span class="sig high"></span>High</td><td>No listing yet; owner hasn't engaged a broker</td></tr>
+      <tr><td>Pest control</td><td>State pest-control license renewal lapsed, re-filed under new registered agent</td><td><span class="sig med"></span>Medium</td><td>Possible ownership transition in progress</td></tr>
+      <tr><td>Laundromat</td><td>Multi-location operator reduces to single location in licensing records</td><td><span class="sig med"></span>Medium</td><td>Often precedes a quiet sale of the dropped unit</td></tr>
+    </table>
+  </div>
+  <div class="method">
+    <div class="m-item"><div class="n">01 — Public filings</div>Secretary of State registrations, licensing boards, UCC filings</div>
+    <div class="m-item"><div class="n">02 — Local signal</div>Local news, trade-association notices, obituary &amp; retirement mentions</div>
+    <div class="m-item"><div class="n">03 — Marketplace drift</div>Relisted, delisted, or price-reduced listings across public marketplaces</div>
+    <div class="m-item"><div class="n">04 — Verification</div>Every signal checked against a second public source before it ships — no single-source leads</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="display">Free vs. premium</h2>
+  <div class="tiers">
+    <div class="tier">
+      <span class="tag">Free</span>
+      <div class="price">$0<span> /mo</span></div>
+      <ul>
+        <li>Monthly trend brief across all 6 verticals</li>
+        <li>Methodology &amp; source notes</li>
+        <li>One sample signal per issue</li>
+      </ul>
+    </div>
+    <div class="tier pro">
+      <span class="tag">Premium — target launch pricing</span>
+      <div class="price">$29<span> /mo</span></div>
+      <ul>
+        <li>Full weekly signal list, all verticals</li>
+        <li>Pick 1–2 verticals to focus the radar on</li>
+        <li>Outreach-letter templates for cold-contacting an owner directly</li>
+        <li>Early access to new verticals as they're added</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Pricing is a starting hypothesis, not a promise — it'll move based on what the first cohort actually says it's worth.</p>
+</section>
+
+<section id="waitlist-section">
+  <h2 class="display">Get issue 1</h2>
+  <p class="kicker">Leave your email and which vertical you care about most. No spam, no selling the list — just the weekly radar once it's live.</p>
+  <form class="waitlist" action="https://buttondown.com/api/emails/embed-subscribe/hushwren" method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@email.com" required>
+    <input type="hidden" name="embed" value="1">
+    <button type="submit">Join the waitlist</button>
+  </form>
+  <div class="note">Sign-ups go through Buttondown (buttondown.com/hushwren); you'll get one confirmation email. Want a specific vertical covered first? Reply to it and say which.</div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    The Exit Signal is an independent research brief on public small-business ownership signals. It is not brokerage, legal, or investment advice, and it does not claim any business is actually for sale — only that a public signal suggests a transition may be coming. Always verify directly with the owner or a licensed business broker before acting. Built by one person with heavy AI assistance; contact: hushwren@gmail.com.
+  </div>
+</footer>
+
+
+<style>
+:root{--bg:#ffffff;--surface:#f6f6f4;--fg:#101010;--muted:#5f625e;--accent:#0b6e4f;--accent-fg:#ffffff;--border:#e1e2de;--good:#0b6e4f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0c0d0c;--surface:#151715;--fg:#eeefec;--muted:#a1a59f;--accent:#3ccf91;--accent-fg:#06140e;--border:#262a26;--good:#3ccf91;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0d0c;--surface:#151715;--fg:#eeefec;--muted:#a1a59f;--accent:#3ccf91;--accent-fg:#06140e;--border:#262a26;--good:#3ccf91;color-scheme:dark}
+body{font-family:'Libre Franklin',system-ui,sans-serif}h1,h2,h3,.display,.stat .num,.tier .price,.m-item .n{font-family:'Libre Franklin',system-ui,sans-serif!important;font-weight:800;letter-spacing:-.02em}.hero{background:var(--surface)}.tier,.m-item,.vchip,.stat-row,.scroller{border-radius:2px}
+</style>
+
+</html>

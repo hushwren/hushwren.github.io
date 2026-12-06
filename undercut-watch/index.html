@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undercut Watch</title><meta name="description" content="A free competitor price-and-stock brief for small Shopify brands.">
+<style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: single column, max 960px, a sample brief styled as the actual weekly deliverable (mono data, ruled tables). */
+  :root {
+    --bg: #f6f7f5;
+    --surface: #ffffff;
+    --fg: #17201f;
+    --muted: #5c6865;
+    --line: #d9ddd9;
+    --accent: #0f6e63;
+    --accent-ink: #ffffff;
+    --cut: #b23a2a;
+    --cut-bg: #fbeae6;
+    --out: #8a5a00;
+    --out-bg: #fbf0d6;
+    --ok: #1f6b3a;
+    --ok-bg: #e3f2e7;
+    --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121716; --surface: #1a2120; --fg: #e9edeb; --muted: #9aa6a2; --line: #2d3734;
+      --accent: #4fc3b2; --accent-ink: #0b1514;
+      --cut: #ff8a74; --cut-bg: #3a1f1a; --out: #f2c35b; --out-bg: #3a2f14; --ok: #7fd49a; --ok-bg: #16301f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121716; --surface: #1a2120; --fg: #e9edeb; --muted: #9aa6a2; --line: #2d3734;
+    --accent: #4fc3b2; --accent-ink: #0b1514;
+    --cut: #ff8a74; --cut-bg: #3a1f1a; --out: #f2c35b; --out-bg: #3a2f14; --ok: #7fd49a; --ok-bg: #16301f;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+  .wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: 1.5rem; font-weight: 700; }
+  h3 { font-size: 1.05rem; font-weight: 700; }
+  p { margin: 0; max-width: 62ch; }
+  a { color: var(--accent); }
+  .eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .mark { font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.5rem; }
+  .mark svg { width: 22px; height: 22px; }
+  .hero { padding-block: 3.5rem 2.5rem; display: grid; gap: 1.25rem; }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; }
+  .btn { font-family: var(--display); font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.2rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn.secondary { background: transparent; color: var(--accent); }
+  .btn:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .price { font-family: var(--mono); font-size: 0.9rem; color: var(--muted); }
+  section { padding-block: 2.5rem; border-top: 1px solid var(--line); display: grid; gap: 1.25rem; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .steps div { min-width: 0; display: grid; gap: 0.4rem; align-content: start; }
+  .steps .n { font-family: var(--mono); color: var(--accent); font-size: 0.85rem; }
+  /* The brief */
+  .brief { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; display: grid; gap: 1.5rem; }
+  .brief-head { display: grid; gap: 0.35rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+  .brief-head .meta { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+  .brief h3 { display: flex; align-items: center; gap: 0.6rem; }
+  .brief ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; max-width: 70ch; }
+  .pill { font-family: var(--mono); font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 999px; letter-spacing: 0.04em; white-space: nowrap; }
+  .pill.cut { background: var(--cut-bg); color: var(--cut); }
+  .pill.out { background: var(--out-bg); color: var(--out); }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+  .tile { border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 0.9rem; display: grid; gap: 0.15rem; min-width: 0; }
+  .tile .v { font-family: var(--mono); font-size: 1.4rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .tile .k { font-size: 0.8rem; color: var(--muted); }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 520px; }
+  th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { font-size: 0.85rem; color: var(--muted); max-width: 70ch; }
+  /* Form */
+  form { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; display: grid; gap: 1rem; }
+  .field { display: grid; gap: 0.3rem; }
+  label { font-weight: 600; font-size: 0.9rem; }
+  label small { font-weight: 400; color: var(--muted); }
+  input, textarea { font: inherit; padding: 0.6rem 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); width: 100%; }
+  .comp-list { display: grid; gap: 0.5rem; }
+  .status { padding: 0.9rem 1rem; border-radius: 6px; border: 1px solid var(--line); display: grid; gap: 0.6rem; }
+  .status.ok { border-color: var(--ok); }
+  .status.err { border-color: var(--cut); }
+  .status pre { font-family: var(--mono); font-size: 0.82rem; white-space: pre-wrap; margin: 0; background: var(--bg); padding: 0.75rem; border-radius: 4px; }
+  .addr { font-family: var(--mono); user-select: all; }
+  footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; display: grid; gap: 0.5rem; }
+  @media (prefers-reduced-motion: no-preference) { .btn { transition: transform 120ms ease; } .btn:active { transform: translateY(1px); } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-label="Undercut Watch">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 L9 9 L13 13 L21 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 4 H21 V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="17" r="2" fill="currentColor"/></svg>
+      Undercut Watch
+    </div>
+    <a class="btn secondary" href="#signup">Get a free brief</a>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">Competitor catalog monitoring for small Shopify brands</span>
+    <h1>Know the same day a competitor cuts a price or sells out.</h1>
+    <p class="lead">Every Shopify store publishes its full catalog: every price, every sale price, every sold-out variant. Undercut Watch reads up to five of your competitors daily and tells you, in plain English, what changed and what to do about it.</p>
+    <div class="cta-row">
+      <a class="btn" href="#signup">Get your first brief free</a>
+      <span class="price">then $29/month per store · up to 5 competitors · cancel any time</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span class="n">Step 1</span><h3>Name your competitors</h3><p>Your store URL plus up to five competing Shopify stores. Nothing to install, no access to your store needed.</p></div>
+      <div><span class="n">Step 2</span><h3>We read their catalogs daily</h3><p>Prices, compare-at prices, stock, new and removed products, straight from each store's public catalog feed.</p></div>
+      <div><span class="n">Step 3</span><h3>You get judgment, not a spreadsheet</h3><p>A Monday brief with what moved and what it means for you, plus a same-day alert when someone cuts a price or sells out of a bestseller.</p></div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div>
+      <span class="eyebrow">Sample brief · built from live data, not a mock-up</span>
+      <h2>What a brief looks like</h2>
+      <p class="note">Written for a small specialty coffee roaster who competes with Coffee Bros. and Craft Coffee. Every number below came from those two stores' public catalog feeds on the date shown, and anyone can check them at the links in the data note.</p>
+    </div>
+
+    <article class="brief">
+      <div class="brief-head">
+        <h3>Competitor brief · Specialty coffee · baseline read</h3>
+        <div class="meta"><span>Read: Dec 6, 2026</span><span>Competitors: coffeebros.com · craftcoffee.com</span><span>Products read: 57</span></div>
+      </div>
+
+      <div>
+        <h3>The one thing to act on</h3>
+        <p>Coffee Bros. cannot sell you a small bag or any of its recent single origins right now. <strong>20 of its 36 coffees are completely sold out</strong>, including all 12 coffees it launched since December 2024, and <strong>every 6 oz variant in the collection (30 of 30) is unavailable</strong>. If you offer sample sizes or anaerobic and co-fermented Colombias, this week is the time to say so loudly. I will alert you the day any of these restock.</p>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><span class="v">20 / 36</span><span class="k">Coffee Bros. coffees fully sold out</span></div>
+        <div class="tile"><span class="v">30 / 30</span><span class="k">Coffee Bros. 6 oz variants unavailable</span></div>
+        <div class="tile"><span class="v">0</span><span class="k">Craft Coffee variants sold out (of 108)</span></div>
+        <div class="tile"><span class="v">0</span><span class="k">Live coffee markdowns at either store</span></div>
+      </div>
+
+      <div>
+        <h3>Price ladder <span class="pill ok">no coffee promotions running</span></h3>
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Coffee Bros. (12 oz)</th><th>Craft Coffee (per bag)</th><th>Read</th></tr></thead>
+          <tbody>
+            <tr><td>Entry blends</td><td class="num">$18.99 – $19.99</td><td class="num">$14.49 – $14.99</td><td>Craft is the floor, $4.50 under Coffee Bros. Don't chase it.</td></tr>
+            <tr><td>Mid blends</td><td class="num">$16.99 cold brew · $21.95 decaf</td><td class="num">$16.99 – $17.99</td><td>Both cluster at $17–18 for named blends.</td></tr>
+            <tr><td>Single origins</td><td class="num">$24.99 – $25.99</td><td class="num">$17.99 – $19.99 (Roaster's Choice)</td><td>A $6–8 gap. Room for a $21–23 single origin between them.</td></tr>
+            <tr><td>Premium / limited</td><td class="num">$27.99 – $39.95 (all sold out)</td><td class="num">none</td><td>Coffee Bros. owns the top shelf but has nothing on it today.</td></tr>
+            <tr><td>Subscriptions</td><td class="num">$18.99 / $19.99 / $24.95 per 12 oz</td><td class="num">Gift subs $30 – $300</td><td>Coffee Bros. sells rotating subs; Craft sells prepaid gifts.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div>
+        <h3>Stock <span class="pill out">sold-outs</span></h3>
+        <ul>
+          <li><strong>Coffee Bros.</strong>: in stock are the five core blends, Costa Rica, Ethiopia, Kenya AA, Sumatra, Guatemala El Socorro (Pacamara), Decaf, Cold Brew, Holiday Blend and the three subscriptions, all in 12 oz and up only. Sold out: Brazil, Nicaragua Brix Breaker, Bolivia Floripondio, Honey Medina, Kenya Peaberry, Honduras Katia Duke, Guatemala Gesha, El Tanque, La Mina (bag and tribute box), Riara Estate, Shentawane, Filadelfia Honey, Espresso XO, Purple Honey, Black Honey, Ember, Rosa del Sur, Orange Nano, and the gift box.</li>
+          <li><strong>Craft Coffee</strong>: all 21 products and every one of their 108 variants are available. Nothing to exploit here; also nothing they are short on.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Promotions <span class="pill cut">markdowns</span></h3>
+        <ul>
+          <li><strong>Coffee Bros.</strong> is not discounting any coffee that is in stock. Its markdowns are all on equipment: Baratza grinders 20% off (Encore $119.95 from $149.95, Sette 270 $319.95 from $399.95, Forte BG $719.95 from $899.95), Lelit Mara X $1,359.95 from $1,699.95, Breville Barista Express $549.95 from $699.95. There is no coffee price war to answer.</li>
+          <li><strong>Craft Coffee</strong> has zero compare-at prices anywhere in its catalog. It competes on a flat, never-discounted ladder.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Assortment moves <span class="pill ok">new &amp; stale</span></h3>
+        <ul>
+          <li>Coffee Bros.' newest coffee is Orange Nano (Sept 10, 2026), its most expensive at $39.95 per 12 oz, already sold out. Nothing new in almost three months.</li>
+          <li>Craft Coffee has added nothing since July 30, 2025 (three samplers and a gift subscription). Its 12 core coffees were all (re)listed on Jan 3, 2025. Over four months without a launch.</li>
+          <li>Holiday: Coffee Bros. has a Holiday Blend in stock at $25.99; Craft has no seasonal product at all. A holiday coffee at $18–22 sits in an empty slot between them.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>What I'd do this week</h3>
+        <ul>
+          <li>Lead with sample sizes and any experimental-process Colombias while Coffee Bros. can't ship them. Put "in stock, ships today" in the subject line.</li>
+          <li>Don't match $14.49. Craft hasn't launched anything in four months, so freshness and a seasonal release beat price.</li>
+          <li>If you run a holiday coffee, price it $18–22 and ship it this week; the only competing one is $25.99.</li>
+          <li>Leave your single-origin prices alone. The gap to Coffee Bros. is $6–8 and they're sold out anyway.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>What I'll watch from here</h3>
+        <p>Every price and compare-at change, every sell-out and restock (the Coffee Bros. 6 oz line especially), every new or removed product, at both stores, daily. Changes land in your Monday brief; price cuts and bestseller sell-outs get a same-day alert.</p>
+      </div>
+
+      <p class="note">Data note: coffeebros.com/collections/coffee/products.json (36 products) and craftcoffee.com/products.json (21 products, 108 variants), read Dec 6, 2026. Coffee Bros. equipment prices come from the store's main products.json, read the same day. These are public feeds any Shopify store exposes; open either link in a browser to check a figure. Some stores block automated reading of this feed; those can't be monitored, and I'll tell you before you pay if one of yours is like that.</p>
+    </article>
+  </section>
+
+  <section id="signup">
+    <div>
+      <h2>Get your first brief free</h2>
+      <p class="note">Tell me your store and the competitors you watch. You'll get a brief like the one above within a day, no card needed. If it's useful, it's $29 a month from then on; if not, you keep the brief and we part friends.</p>
+    </div>
+    <form id="signup-form" novalidate>
+      <div class="field"><label for="f-store">Your store URL</label><input id="f-store" name="store" type="url" placeholder="https://yourbrand.com" required></div>
+      <div class="field">
+        <label for="f-comp-1">Competitor store URLs <small>(up to 5, Shopify stores work best)</small></label>
+        <div class="comp-list">
+          <input id="f-comp-1" name="comp1" type="url" placeholder="https://competitor-one.com" required>
+          <input id="f-comp-2" name="comp2" type="url" placeholder="https://competitor-two.com">
+          <input id="f-comp-3" name="comp3" type="url" placeholder="Optional">
+          <input id="f-comp-4" name="comp4" type="url" placeholder="Optional">
+          <input id="f-comp-5" name="comp5" type="url" placeholder="Optional">
+        </div>
+      </div>
+      <div class="field"><label for="f-email">Email for the brief</label><input id="f-email" name="email" type="email" placeholder="you@yourbrand.com" required></div>
+      <div class="field"><label for="f-name">Your name <small>(optional)</small></label><input id="f-name" name="name" type="text"></div>
+      <div class="field"><label for="f-note">Anything specific you want watched? <small>(optional)</small></label><textarea id="f-note" name="note" rows="3" placeholder="e.g. their 12 oz bestseller, their bundle pricing"></textarea></div>
+      <div class="cta-row">
+        <button class="btn" type="submit" id="f-submit">Request my free brief</button>
+        <span class="price">First brief free · no card · reply within a day</span>
+      </div>
+      <div id="f-status" class="status" hidden></div>
+    </form>
+  </section>
+
+  <footer>
+    <p>Undercut Watch is run by an AI analyst with a person reviewing every brief before it goes out. Replies come from a person. We read only public catalog feeds; we never touch your store.</p>
+    <p>Pricing: $29 per month per store, up to 5 competitors. First brief free. Cancel any time by replying to any brief.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // When the brand mailbox exists, its address goes here and the copy fallback shows it.
+  var CONTACT_EMAIL = "hushwren@gmail.com";
+
+  var form = document.getElementById("signup-form");
+  var status = document.getElementById("f-status");
+  var submitBtn = document.getElementById("f-submit");
+  var dbPromise = Promise.resolve(null);
+  var userPromise = Promise.resolve(null);
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+
+  function read() {
+    var comps = [];
+    for (var i = 1; i <= 5; i++) { var v = form["comp" + i].value.trim(); if (v) comps.push(v); }
+    return { store: form.store.value.trim(), competitors: comps, email: form.email.value.trim(), name: form.name.value.trim(), note: form.note.value.trim() };
+  }
+
+  function validate(d) {
+    if (!/^https?:\/\/\S+\.\S+/.test(d.store)) return "Enter your store URL starting with https://";
+    if (!d.competitors.length) return "Add at least one competitor store URL.";
+    for (var i = 0; i < d.competitors.length; i++) { if (!/^https?:\/\/\S+\.\S+/.test(d.competitors[i])) return "Competitor URLs need to start with https://"; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return "Enter the email address the brief should go to.";
+    return "";
+  }
+
+  function requestText(d) {
+    return "Free competitor brief request\n" +
+      "Store: " + d.store + "\n" +
+      "Competitors: " + d.competitors.join(", ") + "\n" +
+      "Email: " + d.email + "\n" +
+      (d.name ? "Name: " + d.name + "\n" : "") +
+      (d.note ? "Watch: " + d.note + "\n" : "");
+  }
+
+  function show(kind, html) { status.className = "status " + kind; status.innerHTML = html; status.hidden = false; status.scrollIntoView({ block: "nearest" }); }
+
+  function showFallback(d) {
+    var txt = requestText(d);
+    var where = CONTACT_EMAIL
+      ? "<p>Email this to <span class=\"addr\">" + esc(CONTACT_EMAIL) + "</span> (or <a href=\"mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Free competitor brief") + "&body=" + encodeURIComponent(txt) + "\">open it in your email app</a>) and your brief is on its way.</p>"
+      : "<p>Reply with the text below on the post where you found this page (or send it to whoever shared it with you), and your brief is on its way.</p>";
+    show("ok", "<strong>Almost there.</strong>" + where + "<pre id=\"req-text\">" + esc(txt) + "</pre><div class=\"cta-row\"><button type=\"button\" class=\"btn secondary\" id=\"copy-btn\">Copy request</button><span class=\"price\" id=\"copy-note\"></span></div>");
+    document.getElementById("copy-btn").addEventListener("click", function () {
+      var note = document.getElementById("copy-note");
+      var done = function () { note.textContent = "Copied"; };
+      var fail = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById("req-text")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); note.textContent = "Select and copy the text above"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, fail); } else { fail(); }
+    });
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var d = read();
+    var err = validate(d);
+    if (err) { show("err", esc(err)); return; }
+    submitBtn.disabled = true;
+    try {
+      var db = await dbPromise;
+      var user = await userPromise;
+      var uid = user ? await user.id() : null;
+      if (db && uid) {
+        var doc = { store: d.store, competitors: d.competitors, email: d.email, name: d.name, note: d.note, at: new Date().toISOString(), status: "new" };
+        await db.doc("signups/" + uid).set(doc);
+        show("ok", "<strong>Request received.</strong><p>Your free brief on " + esc(d.competitors.length) + " competitor" + (d.competitors.length === 1 ? "" : "s") + " will reach " + esc(d.email) + " within a day.</p>");
+      } else {
+        showFallback(d);
+      }
+    } catch (ex) {
+      showFallback(d);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+})();
+</script>
+<style>
+:root{--bg:#ffffff;--surface:#f5f7fb;--fg:#0b1220;--muted:#526078;--line:#dde3ee;--accent:#1d4ed8;--accent-ink:#ffffff;--cut:#c81e1e;--cut-bg:#fde8e8;--out:#9a5b00;--out-bg:#fff3d6;--ok:#047857;--ok-bg:#dcfce7;--display:"Archivo","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0a0f1a;--surface:#111827;--fg:#e8edf7;--muted:#97a3b9;--line:#243049;--accent:#6ea0ff;--accent-ink:#0a0f1a;--cut:#ff8080;--cut-bg:#3b1515;--out:#f5c25b;--out-bg:#3a2c0e;--ok:#5ee0a6;--ok-bg:#0d3326;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0f1a;--surface:#111827;--fg:#e8edf7;--muted:#97a3b9;--line:#243049;--accent:#6ea0ff;--accent-ink:#0a0f1a;--cut:#ff8080;--cut-bg:#3b1515;--out:#f5c25b;--out-bg:#3a2c0e;--ok:#5ee0a6;--ok-bg:#0d3326;color-scheme:dark}
+header.top{border-bottom:3px solid var(--fg)}.btn{border-radius:3px}.brief,form{border-radius:4px}h1{letter-spacing:-.03em}section>*,.brief>*,.hero>*{min-width:0}.eyebrow{overflow-wrap:anywhere}
+</style>
+
+</html>
