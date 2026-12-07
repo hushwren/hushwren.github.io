@@ -173,11 +173,10 @@ footer{margin-top:3rem; font-size:.74rem; color:var(--muted); line-height:1.6;}
 
     <div class="card lead-card">
       <h3>Want the full report?</h3>
-      <p class="hint" style="margin-top:.4rem; margin-bottom:.8rem;">The free tool above gives you a quick read. The full written report adds a third city, neighborhood-level detail, and a page-long explanation of exactly why — built around your own priorities. It's a one-time report, not a subscription (planned price: $19).</p>
-      <p class="hint" style="margin-bottom:.8rem;"><strong>Fastest way to get one:</strong> reply wherever you found this link with your two (or three) cities and what matters most to you — we'll build your report by hand and send it back. First batch is free while we're setting up payment.</p>
+      <p class="hint" style="margin-top:.4rem; margin-bottom:.8rem;">The free tool above gives you a quick read. The full written report adds a third city, neighborhood-level detail, and a page-long explanation of exactly why — built around your own priorities. It's a one-time report, not a subscription: $24.</p>
+      <p class="hint" style="margin-bottom:.8rem;"><strong>How it works:</strong> pay $24 securely through Stripe, then email hushwren@gmail.com (or reply where you found this link) with your two or three cities and what matters most to you. Your report arrives within a day.</p>
       <div class="lead-row">
-        <input type="email" id="leadEmail" placeholder="your email">
-        <button class="btn" id="leadBtn" style="width:auto;">Request full report</button>
+        <a class="btn" href="https://buy.stripe.com/fZu00k9cE1Zp4s4eUCaEE00" target="_blank" rel="noopener" style="width:auto;display:inline-block;text-decoration:none;">Get the full report ($24)</a>
       </div>
       <div class="lead-status" id="leadStatus"></div>
     </div>
@@ -430,7 +429,7 @@ footer{margin-top:3rem; font-size:.74rem; color:var(--muted); line-height:1.6;}
 
   // Lead capture via db capability, with graceful fallback
   var dbPromise = Promise.resolve(null);
-  document.getElementById("leadBtn").addEventListener("click", function(){
+  (document.getElementById("leadBtn")||{addEventListener:function(){}}).addEventListener("click", function(){
     var email = document.getElementById("leadEmail").value.trim();
     var status = document.getElementById("leadStatus");
     if(!email || email.indexOf("@") === -1){
