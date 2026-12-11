@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cocoa Watch</title>
+<meta name="description" content="A weekly, plain-English cocoa cost brief for small-batch chocolate makers.">
+</head><body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#241209;--bg-card:#341b0d;--bg-card-2:#2c1710;--line:#5a3620;--fg:#f4e8d8;--fg-muted:#c6a989;--fg-faint:#8a6a4f;--accent:#e3a94a;--accent-strong:#f0bd66;--deficit:#d8703f;--surplus:#7a8f6a;color-scheme:dark}
+*{box-sizing:border-box}html,body{background:var(--bg)}
+body{margin:0;font-family:"Work Sans",system-ui,sans-serif;color:var(--fg);background:var(--bg);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));line-height:1.5}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;text-wrap:balance;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+a{color:var(--accent-strong)}.wrap{max-width:640px;margin:0 auto}
+.hero{padding-top:3rem;padding-bottom:2.5rem;background:radial-gradient(ellipse 600px 300px at 15% -10%,#4a2a14 0%,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-faint);font-weight:600}
+.hero h1{font-size:clamp(2.4rem,9vw,3.4rem);font-weight:600;margin-top:.5rem;color:var(--fg)}.hero .dot{color:var(--accent)}
+.hero p.sub{font-size:1.05rem;color:var(--fg-muted);max-width:46ch;margin-top:1rem}
+.chart-card{margin-top:2rem;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.25rem 1rem}
+.chart-card .label{font-size:.78rem;color:var(--fg-muted);margin-bottom:.9rem}.chart-card .label strong{color:var(--fg)}
+.bars{display:flex;gap:1.5rem;align-items:flex-end;height:128px}
+.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:.5rem;min-width:0}
+.bar-track{height:90px;width:100%;max-width:72px;display:flex;align-items:flex-end}
+.bar{width:100%;border-radius:4px 4px 0 0}.bar.surplus{background:var(--surplus)}.bar.deficit{background:var(--deficit)}
+.bar-val{font-size:.95rem;font-weight:600}.bar-cap{font-size:.72rem;color:var(--fg-faint);text-align:center}
+section{padding-block:2.25rem}
+.kicker{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.6rem}
+section h2{font-size:1.5rem;font-weight:600;margin-bottom:.9rem}section p{color:var(--fg-muted)}.why p+p{margin-top:.8rem}
+.issue{background:var(--bg-card-2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.issue-head{padding:1rem 1.25rem;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.issue-head .title{font-family:"Fraunces",serif;font-size:1.1rem}.issue-head .date{font-size:.75rem;color:var(--fg-faint)}
+.issue-body{padding:1.1rem 1.25rem 1.3rem;color:var(--fg-muted);font-size:.93rem}.issue-body p{margin:0 0 .85rem}
+.issue-body .callout{background:var(--bg-card);border-left:3px solid var(--accent);padding:.7rem .9rem;border-radius:0 8px 8px 0;color:var(--fg);font-size:.9rem}
+.issue-body .sources{font-size:.75rem;color:var(--fg-faint);margin-top:1rem}
+.points{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem}.points li{display:flex;gap:.9rem;align-items:flex-start}
+.points .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--bg);background:var(--accent);width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;font-weight:600}
+.points .txt strong{color:var(--fg);display:block;margin-bottom:.15rem}.points .txt span{color:var(--fg-muted);font-size:.92rem}
+.price-row{display:flex;gap:1rem;flex-wrap:wrap}
+.price-card{flex:1;min-width:200px;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:1.25rem}
+.price-card .amt{font-family:"Fraunces",serif;font-size:2rem;color:var(--fg)}.price-card .amt sub{font-family:"Work Sans";font-size:.85rem;color:var(--fg-faint)}
+.price-card .tag{display:inline-block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong);margin-bottom:.5rem;font-weight:600}.price-card p{font-size:.85rem;margin-top:.5rem}
+.cta{background:var(--bg-card);border:1px solid var(--accent);border-radius:16px;padding:1.6rem 1.4rem}.cta h2{color:var(--fg)}.cta p{margin-top:.6rem}
+.email-box{margin-top:1.1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;background:var(--bg-card-2);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}
+.email-box .addr{font-family:"IBM Plex Mono",monospace;font-size:.95rem;color:var(--fg);user-select:all}
+.ask-line{font-size:.85rem;color:var(--fg-faint);margin-top:.9rem}
+footer{padding-block:2rem 3rem;border-top:1px solid var(--line);color:var(--fg-faint);font-size:.78rem}footer p+p{margin-top:.5rem}
+</style>
+<div class="hero"><div class="wrap">
+<div class="eyebrow">Weekly &middot; for small-batch chocolate makers</div>
+<h1>Cocoa Watch<span class="dot">.</span></h1>
+<p class="sub">What this week's cocoa move actually costs your next batch of couverture &mdash; in plain English, with a buy-now-or-wait read.</p>
+<div class="chart-card"><div class="label"><strong>Global cocoa supply, 2026/27 forecast</strong> &mdash; StoneX revised its own outlook on Dec 2, 2026</div>
+<div class="bars"><div class="bar-group"><div class="bar-val mono" style="color:var(--surplus)">+494k t</div><div class="bar-track"><div class="bar surplus" style="height:72%"></div></div><div class="bar-cap">Old forecast: surplus</div></div>
+<div class="bar-group"><div class="bar-val mono" style="color:var(--deficit)">&minus;64k t</div><div class="bar-track"><div class="bar deficit" style="height:12%"></div></div><div class="bar-cap">New forecast: deficit</div></div></div></div>
+</div></div>
+<div class="wrap">
+<section class="why"><div class="kicker">Why now</div><h2>The soft-prices story just got a crack in it</h2>
+<p>On Dec 2, 2026, NY cocoa futures traded above $5,300/tonne after StoneX cut its 2026/27 global production forecast 9.6%, flipping its own outlook from a 494,000-tonne surplus to a projected 64,000-tonne deficit. The trigger: a strengthening El Ni&ntilde;o bringing dryness to Ivory Coast, still the world's top producer, just as Ghana and Ecuador estimates also came down. Ivory Coast port arrivals ran about 47% below last year's pace between Oct 1 and Nov 22.</p>
+<p>One thing still capping a bigger rally: ICE-monitored cocoa stocks sit at a 2.5-year high, 3.91 million bags already in warehouses even as the field outlook worsens. That doesn't mean a 2024-style spike is back &mdash; but the easy "wait, it'll keep drifting down" case got weaker this week, not stronger.</p></section>
+<section class="sample"><div class="kicker">This week's issue</div><h2>A real sample, not a mockup</h2>
+<div class="issue"><div class="issue-head"><div class="title">Cocoa Watch</div><div class="date">Week of Dec 7, 2026</div></div>
+<div class="issue-body"><p><strong style="color:var(--fg)">What this means for your shop:</strong> the surplus story that kept prices soft through most of 2025 just got a real crack in it. If you've been putting off a decision on your next couverture order, this is a week worth actually looking at it rather than deferring again.</p>
+<div class="callout">Illustrative cost math: at a given batch size and cacao %, a 10% swing in wholesale cocoa pricing moves your per-batch ingredient cost by a few dollars &mdash; small per batch, real over a year of batches. Send us your real numbers and we'll fill this in exactly, free.</div>
+<div class="sources">Sources checked: TradingEconomics cocoa futures coverage (Dec 2, 2026, &gt;$5,300/tonne, StoneX 2026/27 forecast flip, ICE stock level); StoneX press release (Dec 2026); Ivory Coast port-arrivals reporting (Nov 24, 2026, Oct 1&ndash;Nov 22 shipment data).</div></div></div></section>
+<section class="how"><div class="kicker">What you get</div><h2>Three things, every week</h2><ul class="points">
+<li><span class="num">1</span><span class="txt"><strong>Futures moves, translated to your batch</strong><span>No commodities-desk jargon &mdash; just what a price move costs you, once you tell us your batch size and % cacao.</span></span></li>
+<li><span class="num">2</span><span class="txt"><strong>A buy-now-or-wait read</strong><span>A plain call on whether this week looks like a good moment to place your next couverture order.</span></span></li>
+<li><span class="num">3</span><span class="txt"><strong>Sources you can check yourself</strong><span>Every issue cites what it's built from &mdash; futures data, port-arrival reports, grower-forecast revisions.</span></span></li></ul></section>
+<section class="pricing"><div class="kicker">Pricing</div><h2>One free issue, then $15/mo</h2><div class="price-row">
+<div class="price-card"><span class="tag">First issue</span><div class="amt">Free</div><p>Built around your own batch size and % cacao. No card, no strings.</p></div>
+<div class="price-card"><span class="tag">Founding rate</span><div class="amt">$15<sub>/mo</sub></div><p>Or $120/yr. Cancel anytime, no contract.</p></div></div></section>
+<section class="get-it"><div class="cta"><h2>Get your free issue</h2>
+<p>Email your typical batch size and % cacao (for example, "10&nbsp;lb batches, 70%") and we'll send back exactly what this week's cocoa move costs you per batch.</p>
+<div class="email-box"><a class="addr" href="mailto:hushwren@gmail.com?subject=Cocoa%20Watch%20free%20issue">hushwren@gmail.com</a></div>
+<p class="ask-line">Written with AI research help; every number is checked against its source before it goes out. One reply gets you one free issue &mdash; reply "stop" and we won't write again.</p></div></section>
+<footer><p>Cocoa Watch is an independent weekly brief for small-batch and home-based chocolate and confectionery makers in the US. Not affiliated with StoneX, ICCO, or any exchange.</p><p>&copy; 2026 Cocoa Watch &middot; 5051 Holly Dr, Shingle Springs, CA 95682 &middot; hushwren@gmail.com</p></footer>
+</div>
+</body></html>
